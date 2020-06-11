@@ -318,7 +318,7 @@ Par exemple &quot;list&lt;string&gt;&quot; traitera l&#39;argument délimité en
 Exemple :
 
 *   `list<string>` : \[foo, bar\]
-*   `list<list<string>>` : \[[foo], [bar\]]
+*   `list<list<string>>` : \[\[foo], [bar\]\]
 
 ##### Valeur de `matches`
 
