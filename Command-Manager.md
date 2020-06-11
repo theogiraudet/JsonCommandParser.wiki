@@ -410,6 +410,7 @@ Par exemple, si la fonction est appelée de la sorte :
 ```java
 CommandExecutor.execute("help", 5);
 ```
+> Il est important de noter qu'il n'y a pas de préfixe de commande, celui-ci ne faisant pas parti de la syntaxe !
 
 Il sera nécessaire que les fonctions soient définies de la sorte :
 
@@ -431,6 +432,31 @@ public class HelpCommand extends Command {
 }
 ```
 
-Où le paramètre ``value`` vaudra 5.
+Où le paramètre `value` vaudra 5.
 
-Pour ce qui concerne le retour de la fonction, il s'agit d'une structure apportant des détails dans le cas où l'interprétation de la chaîne de caractères n'a pas pu bien se réaliser (dans l'autre cas, l'Optional est vide).
+Pour ce qui concerne le retour de la fonction, il s'agit d'une structure apportant des détails dans le cas où l'interprétation de la chaîne de caractères n'a pas pu bien se réaliser (dans l'autre cas, l'Optional est vide) :
+
+```java
+class Failure(String location, Cause cause, List<String> expectedArguments) extends ExecutionResult
+```
+
+Explication des paramètres :
+
+* `location` : Le paramètre étant à l'origine de l'erreur d'interprétation
+* `cause` : La cause de l'erreur parmi :
+* * `BadCommand` : La commande n'est pas une commande enregistrée
+* * `BadArgument` : L'argument spécifié n'est pas un argument valide selon l'arbre syntaxique
+* * `NoExpectedArgument` : L'exécuteur est arrivé à une feuille de l'arbre alors qu'il reste encore des arguments dans la chaîne à interpréter
+* * `ExpectedArgument` : La chaîne de caractères a entièrement été interprétée mais l'exécuteur n'est pas sur un nœud final
+* `expectedArguments` : Une liste des arguments attendus dans le cas de ``ExpectedArgument`` ou ``BadArgument``
+
+## Configuration de la library
+
+La library propose quelques fonctions se trouvant dans ``Configuration`` pour être configurées :
+
+* `set/getPrefix` : Permet de définir/obtenir le préfixe des commandes
+* `set/getDebug` : Permet d'activer/obtenir l'état de débug, celui-ci affichant les commandes qui sont activées ou ignorées à l'enregistrement
+
+## Autres fonctions utiles
+
+La fonction `Option<String> CommandExecutor.isCommand(String text)` renverra la chaîne à interpréter si celle-ci est bien préfixée par le préfixe de commande (en retirant le préfixe). Sinon, elle renverra un ``Optional`` vide.
