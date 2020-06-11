@@ -60,6 +60,7 @@ Notons que le préfixe `/` de la commande ne fait pas partie de la syntaxe. En e
 Voici un exemple avec, pour ajout à la commande, la syntaxe `help`:
 
 ![](https://imgur.com/wl0bw0t)
+<blockquote class="imgur-embed-pub" lang="en" data-id="QrfhATM"><a href="//imgur.com/QrfhATM">View post on imgur.com</a></blockquote><script async src="//s.imgur.com/min/embed.js" charset="utf-8"></script>
 
 Ainsi, les entrées utilisateurs suivantes :
 
