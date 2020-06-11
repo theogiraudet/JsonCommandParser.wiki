@@ -51,7 +51,7 @@ Nous pouvons voir sur ces deux commandes que la racine `help` est la même et qu
 Le terme &quot;commande&quot; est alors associé à la racine. Ainsi, `help` est une commande ayant deux syntaxes : `help commands syntax` et `help commands permissions`.  
 Une façon de représentée toutes les syntaxes d&#39;une commande est de passer par un arbre syntaxique :
 
-![](/attachments/29/Help.png)
+![](https://imgur.com/QrfhATM)
 
 Ainsi, une syntaxe de la commande correspond à un chemin dans l&#39;arbre de la racine à un nœud dit &quot;terminal&quot; (nœud où la commande peut s&#39;arrêter sans que cela soit considéré comme étant une erreur de syntaxe).  
 _Par la suite, nous colorerons ces nœuds en question en bleu._  
@@ -59,7 +59,7 @@ Notons que le préfixe `/` de la commande ne fait pas partie de la syntaxe. En e
 
 Voici un exemple avec, pour ajout à la commande, la syntaxe `help`:
 
-![](/attachments/30/Help_2.png)
+![](https://imgur.com/wl0bw0t)
 
 Ainsi, les entrées utilisateurs suivantes :
 
