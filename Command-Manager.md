@@ -23,7 +23,7 @@
       - [Valeur par défaut](#valeur-par-d-faut-2)
       - [Contraintes](#contraintes-3)
       - [Type de retour](#type-de-retour-3)
-    + [Type Varargs](#type-varargs)
+    + [Type varargs](#type-varargs)
       - [Valeur de `matches`](#valeur-de--matches--3)
       - [Valeur par défaut](#valeur-par-d-faut-3)
       - [Contraintes](#contraintes-4)
@@ -287,7 +287,7 @@ La valeur après interprétation sera du type `String`.
 
 ***
 
-#### Type Varargs
+#### Type varargs
 
 Ce type représente un nombre indéfini d&#39;arguments du type spécifié.  
 Par exemple &quot;string...&quot; traitera tous les autres paramètres de la chaîne de caractères à interpréter comme étant des paramètres de type &quot;string&quot;.
