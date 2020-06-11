@@ -84,7 +84,7 @@ Avec des commandes pouvant avoir plusieurs syntaxes, la conception, le parsing e
 ## Grammaire du format Command JSON
 
 La partie syntaxique d&#39;une commande se fait dans un fichier à part en &#39;.jc&#39; avec pour contenu de descripteur de la syntaxe sous un format proche du format JSON que l&#39;on détaillera ci-dessous.  
-Vous pouvez trouver sur [cette page](https://project.gunivers.net/projects/gunibot/wiki/meta-langage) quelques explications sur le méta-langage utilisé pour exprimer la grammaire du format Command JSON.
+Vous pouvez trouver sur [cette page](https://github.com/theogiraudet/JsonCommandParser/wiki/M%C3%A9ta-Langage) quelques explications sur le méta-langage utilisé pour exprimer la grammaire du format Command JSON.
 
 ### Partie lexicale du format
 
