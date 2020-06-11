@@ -36,7 +36,7 @@
 
 ## Introduction
 
-Sur Discord comme sur d&#39;autres supports, l&#39;usage de commandes est l&#39;un des moyens textuels favorisés pour l&#39;interaction entre l&#39;Utilisateur. Cela consiste en le fait de taper une instruction dans une zone de texte, bien souvent préfixé par un caractère pour différencier la commande d&#39;une phrase quelconque.  
+Sur Discord comme sur d&#39;autres supports, l&#39;usage de commandes est l&#39;un des moyens textuels favorisés pour l&#39;interaction avec l&#39;Utilisateur. Cela consiste en le fait de taper une instruction dans une zone de texte, bien souvent préfixé par un caractère pour différencier la commande d&#39;une phrase quelconque.  
 Une commande comme `/help` permettrait, par exemple, d&#39;obtenir de la part du bot une liste de commandes.
 
 Une commande peut néanmoins être plus compliquée et avoir plusieurs syntaxes.  
@@ -67,7 +67,7 @@ sont des entrées valides alors que celle-ci :
 
 ne l&#39;est pas.
 
-Notons qu&#39;une feuille est nécessairement terminale (le contraire serait absurde), mais qu&#39;un nœud terminal n&#39;est pas nécessairement une feuille.
+Notons qu&#39;une feuille est nécessairement terminale (le contraire serait absurde), mais qu&#39;un nœud terminal n&#39;est pas nécessairement une feuille. Dans ce dernier cas, le reste de la branche suivant le nœud terminal est alors facultatif.
 
 Avec des commandes pouvant avoir plusieurs syntaxes, la conception, le parsing et l&#39;analyse de celles-ci peuvent s&#39;avérer bien plus fastidieux et compliqué. C&#39;est pour cela que nous avons crée une library permettant de faire tout cela bien plus simplement et rapidement et pouvant être modifier sans trop d&#39;effort.  
  Celui-ci se sépare en deux parties :
@@ -170,6 +170,7 @@ Les syntaxes d&#39;une commande sont représentées de manière récursive en pa
    	 "keep_value": false,
    	 "execute": "dispSyntaxes",
    	 "arguments": [...]	
+         // Commentaire
 }
 ```
 
@@ -183,6 +184,7 @@ _Les éléments mis en gras sont obligatoires._
 *   `keep_value`: Spécifie le fait de garder ou non l&#39;entrée utilisateur correspondant à ce paramètre. Si à true, lors de l&#39;interprétation de l&#39;entrée utilisateur, la valeur correspondante à ce paramètre sera envoyée en paramètre de la fonction qui sera appelée lors de l&#39;arrivée à un nœud terminale
 *   `execute`:  Spécifie la fonction à exécuter dans le cas où l&#39;entrée utilisateur se termine au nœud courant
 *   `arguments`: Spécifie les différentes branches partant du nœud courant sous forme d&#39;un ensemble de nœuds
+*   `// Commentaire` : Il est possible d'ajouter des commentaires en précédent la chaîne de caractères par ``//``. Les commentaires peuvent être placés à tout endroit et seront ignorés au parse.
 
 ***
 
@@ -317,8 +319,8 @@ Ce type représente une liste de valeurs du type spécifié.
 Par exemple &quot;list&lt;string&gt;&quot; traitera l&#39;argument délimité entre crochet (&#39;\[&#39; et &#39;\]&#39;) comme étant une liste de chaîne de caractères délimités par des virgules.  
 Exemple :
 
-*   `list<string>` : \[foo, bar\]
-*   `list<list<string>>` : &#91;&#91;foo&#93;, &#91;bar&#93;&#93;
+*   `list<string>` : ``[foo, bar]``
+*   `list<list<string>>` : ``[[foo], [bar]]``
 
 ##### Valeur de `matches`
 
@@ -335,3 +337,97 @@ Les contraintes sur la clé `matches` dépendent du type spécifié. Dans le cas
 ##### Type de retour
 
 La valeur après interprétation sera du type `List<A>` où A est le type spécifié.
+
+## Action de la commande
+
+### Ajout des actions à la commande
+
+Maintenant que l'arbre syntaxique de la commande est décrite, il est nécessaire d'ajouter une action à chacune de ses syntaxes. Pour cela, nous allons passer par le langage Java.
+
+Toute commande est représentée par une classe Java héritant de la classe abstraite `Command`. Celle-ci oblige la surcharge de la fonction `defineSyntaxFile` qui se doit de retourner le chemin d'accès vers le fichier syntaxe, relatif au dossier de ressources du projet.
+
+Lors de la création de la syntaxe, nous avons utilisé la clé `execute` pour définir le nœud comme étant terminal, la valeur associée à cette clé était le nom d'une fonction. C'est dans cette classe que devront donc être définies les fonctions vers lesquelles pointent les nœuds terminaux de l'arbre syntaxique, chaque fonction ayant pour paramètres ceux de la syntaxe dont la clé `keep_value` a pour valeur `true`, mais aussi d'autres paramètres qui pourront être passé avant l'exécution.
+
+Reprenons pour exemple la commande `help` et les deux syntaxes qui lui sont associées :
+* `help`
+* `help <permission>`
+
+Dont voici l'arbre syntaxique au format Command JSON :
+
+```json
+{
+	"help": {
+    		"description": "Affiche l'ensemble des commandes du bot.",
+        	"permissions": ["write_message"],
+        	"aliases": ["h", "?"],
+        	"execute": "dispHelp",
+        	"arguments": [
+                    {
+                        "type": "string",
+                        "tag": "permissions",
+                        "execute": "dispHelpWithPermission"
+                    }
+                ]
+    }
+}```
+
+Voici à quoi ressemble la classe Java associée à la syntaxe :
+
+```java
+public class HelpCommand extends Command {
+
+    public void dispHelp() {
+        // Actions pour afficher la liste des commandes
+    }
+
+    public void dispHelpWithPermission(String permission) {
+        // Action pour afficher la liste des commandes et leurs permissions
+    }
+
+    @Override
+    public String defineSyntaxFile() {
+        return "commands/Help.jc";
+    }
+}```
+
+Le nom des paramètres est arbitraire, il est juste nécessaire que le type Java corresponde à celui spécifié dans la syntaxe (voir la partie associée au type en question pour connaître le type Java en fonction du type du nœud), et que l'ordre soit le même que défini dans la syntaxe.
+
+### Enregistrement des commandes
+
+Une fois les commandes crées, il faut préciser au système de les enregistrer en interprétant la syntaxe et en la liant aux actions. Pour cela, deux fonctions sont disponibles dans la classe `CommandParser` :
+* `parseCommand(Command command)` : crée la syntaxe de la commande, la lie à la classe associée, et enregistre la commande dans la liste des commandes disponibles.
+* `parseCommands(String package)` : appelle la commande `parseCommand` sur chacune des classes du package spécifié en paramètre.
+
+### Exécution d'une chaîne de caractères
+
+La classe `CommandExecutor` permet d'exécuter une chaîne de caractères en suivant le pattern des commandes. Pour cela, la library va chercher parmi toutes les commandes enregistrées celle dont la racine corresponds au premier mot de la chaîne puis va tenter d'appliquer le pattern de la commande trouvée à la chaîne. Ceci se fait par le biais de la fonction `Optional<ExecutionResult> execute(String text, Object... parameters)` où :
+* `text` est la chaîne de caractères à interpréter
+* `parameters` est un ensemble de paramètres qui peuvent être passés en paramètre des fonctions actions des commandes.
+Par exemple, si la fonction est appelée de la sorte :
+
+```java
+CommandExecutor.execute("help", 5);
+```
+
+Il sera nécessaire que les fonctions soient définies de la sorte :
+
+```java
+public class HelpCommand extends Command {
+
+    public void dispHelp(Integer value) {
+        // Actions pour afficher la liste des commandes
+    }
+
+    public void dispHelpWithPermission(Integer value, String permission) {
+        // Action pour afficher la liste des commandes et leurs permissions
+    }
+
+    @Override
+    public String defineSyntaxFile() {
+        return "commands/Help.jc";
+    }
+}```
+
+Où le paramètre ``value`` vaudra 5.
+
+Pour ce qui concerne le retour de la fonction, il s'agit d'une structure apportant des détails dans le cas où l'interprétation de la chaîne de caractères n'a pas pu bien se réaliser (dans l'autre cas, l'Optional est vide).
