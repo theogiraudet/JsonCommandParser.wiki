@@ -389,7 +389,8 @@ public class HelpCommand extends Command {
     public String defineSyntaxFile() {
         return "commands/Help.jc";
     }
-}```
+}
+```
 
 Le nom des paramètres est arbitraire, il est juste nécessaire que le type Java corresponde à celui spécifié dans la syntaxe (voir la partie associée au type en question pour connaître le type Java en fonction du type du nœud), et que l'ordre soit le même que défini dans la syntaxe.
 
@@ -427,7 +428,8 @@ public class HelpCommand extends Command {
     public String defineSyntaxFile() {
         return "commands/Help.jc";
     }
-}```
+}
+```
 
 Où le paramètre ``value`` vaudra 5.
 
