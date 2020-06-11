@@ -369,7 +369,8 @@ Dont voici l'arbre syntaxique au format Command JSON :
                     }
                 ]
     }
-}```
+}
+```
 
 Voici à quoi ressemble la classe Java associée à la syntaxe :
 
