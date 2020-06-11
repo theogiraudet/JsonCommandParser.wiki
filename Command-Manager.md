@@ -33,6 +33,12 @@
       - [Valeur par défaut](#valeur-par-d-faut-4)
       - [Contraintes](#contraintes-5)
       - [Type de retour](#type-de-retour-5)
+- [Action de la commande](#action-de-la-commande)
+  * [Ajout des actions à la commande](#ajout-des-actions---la-commande)
+  * [Enregistrement des commandes](#enregistrement-des-commandes)
+  * [Exécution d'une chaîne de caractères](#ex-cution-d-une-cha-ne-de-caract-res)
+- [Configuration de la library](#configuration-de-la-library)
+- [Autres fonctions utiles](#autres-fonctions-utiles)
 
 ## Introduction
 
