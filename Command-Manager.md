@@ -279,7 +279,7 @@ Exemple d&#39;utilisation :
 *   `[0-9]+`
 *   `[0-9]{2}\\.[0-9]{2}\\.[0-9]{4}`
 
-Peut importe l&#39;expression régulière spécifiée, l&#39;entrée utilisateur sera coupée au premier espace ou à la première virgule rencontré, et seule la partie à gauche de la coupure sera comparée au `matches`. Pour inclure des espaces ou des virgules dans la partie à vérifier, il sera nécessaire pour l&#39;utilisateur de mettre la partie entre guillemets.
+Peu importe l&#39;expression régulière spécifiée, l&#39;entrée utilisateur sera coupée au premier espace ou à la première virgule rencontré, et seule la partie à gauche de la coupure sera comparée au `matches`. Pour inclure des espaces ou des virgules dans la partie à vérifier, il sera nécessaire pour l&#39;utilisateur de mettre la partie entre guillemets.
 
 ##### Valeur par défaut
 
